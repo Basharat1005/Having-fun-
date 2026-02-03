@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hey Sabira 🙂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #fff7f9, #ffffff);
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  background: white;
+  max-width: 560px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  min-height: 240px;
+  margin-top: 20px;
+}
+
+button {
+  background: #ff6b81;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background: #ff4f68;
+}
+
+#prank {
+  margin-bottom: 25px;
+}
+
+#noBtn {
+  position: absolute;
+  background: #aaa;
+}
+
+#final {
+  display: none;
+  margin-top: 15px;
+  font-style: italic;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="card">
+  <h1>Hey Sabira 🙂</h1>
+  <div class="subtitle">Quick question first.</div>
+
+  <!-- PRANK AT TOP -->
+  <div id="prank">
+    <h3>Do you want to see something insane from me? 😌</h3>
+    <button onclick="yesClicked()">Yes 😏</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😈</button>
+  </div>
+
+  <!-- FINAL LINE AFTER YES -->
+  <div id="final">
+    <p>
+      Haha okay 😄<br>
+      <strong>Ab zyada khush mat hona, padh lo 🥱🥱</strong>
+    </p>
+  </div>
+
+  <!-- MAIN TEXT -->
+  <div class="text" id="typing"></div>
+</div>
+
+<script>
+/* TYPING TEXT */
+const lines = [
+  "So… this is what happens when I take a break from studying 😅",
+  "February exams are coming.",
+  "Stress level: 100%.",
+  "Confidence: currently on airplane mode ✈️",
+  "Most days I feel like I exist only inside the syllabus.",
+  "Somewhere between chapters, objectives, and deadlines.",
+  "But even in all that chaos,",
+  "some people still make things feel lighter.",
+  "You’re one of those people.",
+  "Also — important detail 😄",
+  "whatever you wrote on my apron got wiped off.",
+  "Which is unfair… but kind of funny too.",
+  "So I thought I’d write something here instead.",
+  "This one won’t disappear that easily.",
+  "Nothing intense. Nothing expected.",
+  "Just… you’re easy to talk to,",
+  "and genuinely nice to think about.",
+  "Especially on days when my brain is completely fried."
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+const speed = 38;
+const typingDiv = document.getElementById("typing");
+
+function typeLine() {
+  if (lineIndex < lines.length) {
+    if (charIndex < lines[lineIndex].length) {
+      typingDiv.innerHTML += lines[lineIndex].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeLine, speed);
+    } else {
+      typingDiv.innerHTML += "<br><br>";
+      lineIndex++;
+      charIndex = 0;
+      setTimeout(typeLine, 450);
+    }
+  }
+}
+typeLine();
+
+/* RUNAWAY NO */
+function moveNo() {
+  const card = document.getElementById("card");
+  const noBtn = document.getElementById("noBtn");
+  const maxX = card.offsetWidth - noBtn.offsetWidth;
+  const maxY = card.offsetHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+/* YES CLICKED */
+function yesClicked() {
+  document.getElementById("final").style.display = "block";
+}
+</script>
+
+</body>
+</html>
